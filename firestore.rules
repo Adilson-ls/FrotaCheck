@@ -1,0 +1,105 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: /users/{userId}
+    // Fields:
+    //   - uid: string (required)
+    //   - email: string (required)
+    //   - displayName: string
+    //   - role: string (enum: ['driver', 'manager'])
+    //
+    // Collection: /vehicles/{vehicleId}
+    // Fields:
+    //   - plate: string (required)
+    //   - model: string (required)
+    //   - status: string (enum: ['DISPONÍVEL', 'EM USO', 'MANUTENÇÃO'])
+    //   - lastChecklistAt: timestamp
+    //   - lastChecklistStatus: string
+    //
+    // Collection: /checklists/{checklistId}
+    // Fields:
+    //   - vehicleId: string (required)
+    //   - driverId: string (required)
+    //   - timestamp: timestamp (required)
+    //   - km: number (required)
+    //   - responses: map (required)
+    //   - status: string (enum: ['APROVADO', 'REPROVADO'])
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (getUserData().role == 'manager' ||
+         (request.auth.token.email == "AdilsonL677@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'role']) &&
+             data.uid is string &&
+             data.email is string &&
+             data.role in ['driver', 'manager'];
+    }
+
+    function isValidVehicle(data) {
+      return data.keys().hasAll(['plate', 'model', 'status']) &&
+             data.plate is string && data.plate.size() > 0 && data.plate.size() < 20 &&
+             data.model is string && data.model.size() > 0 && data.model.size() < 100 &&
+             data.status in ['DISPONÍVEL', 'EM USO', 'MANUTENÇÃO'] &&
+             (!('lastChecklistStatus' in data) || data.lastChecklistStatus in ['APROVADO', 'REPROVADO']);
+    }
+
+    function isValidChecklist(data) {
+      return data.keys().hasAll(['vehicleId', 'driverId', 'timestamp', 'km', 'responses', 'status']) &&
+             data.vehicleId is string &&
+             data.driverId == request.auth.uid &&
+             data.timestamp is timestamp &&
+             data.km is number && data.km >= 0 &&
+             data.responses is map &&
+             data.responses.keys().size() < 20 &&
+             data.status in ['APROVADO', 'REPROVADO'] &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() < 1000));
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAuthenticated() && isValidUser(request.resource.data) && (isOwner(userId) || isAdmin());
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) && (isAdmin() || (isOwner(userId) && request.resource.data.role == resource.data.role));
+    }
+
+    match /vehicles/{vehicleId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin() && isValidVehicle(request.resource.data);
+    }
+
+    match /checklists/{checklistId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.driverId == request.auth.uid);
+      allow create: if isAuthenticated() && isValidChecklist(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+  }
+}

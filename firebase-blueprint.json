@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "A vehicle in the fleet.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier (plate or generated)" },
+        "plate": { "type": "string", "description": "Vehicle license plate" },
+        "model": { "type": "string", "description": "Vehicle model" },
+        "status": { "type": "string", "enum": ["DISPONÍVEL", "EM USO", "MANUTENÇÃO"] },
+        "lastChecklistAt": { "type": "string", "format": "date-time" },
+        "lastChecklistStatus": { "type": "string", "enum": ["APROVADO", "REPROVADO"] }
+      },
+      "required": ["plate", "model", "status"]
+    },
+    "Checklist": {
+      "title": "Checklist",
+      "description": "An inspection report for a vehicle.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "vehiclePlate": { "type": "string" },
+        "vehicleModel": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverEmail": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "km": { "type": "number" },
+        "responses": { "type": "object", "description": "Map of question ID to status (CONFORME/NAO_CONFORME)" },
+        "status": { "type": "string", "enum": ["APROVADO", "REPROVADO"] },
+        "notes": { "type": "string" }
+      },
+      "required": ["vehicleId", "driverId", "timestamp", "km", "responses", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the system (Driver or Manager).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["driver", "manager"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Collection of fleet vehicles."
+    },
+    "/checklists/{checklistId}": {
+      "schema": "Checklist",
+      "description": "Collection of inspection reports."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles."
+    }
+  }
+}

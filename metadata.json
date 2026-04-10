@@ -1,0 +1,5 @@
+{
+  "name": "FrotaCheck",
+  "description": "MVP de Checklist Veicular para motoristas e gestores de frota, com inspeções em tempo real e dashboard de controle.",
+  "requestFramePermissions": ["camera"]
+}
