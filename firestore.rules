@@ -51,7 +51,7 @@ service cloud.firestore {
     function isAdmin() {
       return isAuthenticated() &&
         (getUserData().role == 'manager' ||
-         (request.auth.token.email == "AdilsonL677@gmail.com" && request.auth.token.email_verified == true));
+         (request.auth.token.email.lower() == "adilsonl677@gmail.com" && request.auth.token.email_verified == true));
     }
 
     function isValidUser(data) {

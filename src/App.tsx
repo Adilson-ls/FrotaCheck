@@ -44,6 +44,7 @@ import {
   getDoc, 
   onSnapshot, 
   query, 
+  where,
   orderBy, 
   limit,
   addDoc, 
@@ -139,7 +140,10 @@ export default function App() {
       setVeiculos(list);
     }, (error) => handleFirestoreError(error, OperationType.LIST, 'vehicles'));
 
-    const cQuery = query(collection(db, 'checklists'), orderBy('timestamp', 'desc'), limit(50));
+    const cQuery = profile.role === 'manager' 
+      ? query(collection(db, 'checklists'), orderBy('timestamp', 'desc'), limit(50))
+      : query(collection(db, 'checklists'), where('driverId', '==', user.uid), orderBy('timestamp', 'desc'), limit(50));
+    
     const unsubscribeC = onSnapshot(cQuery, (snapshot) => {
       const list = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Checklist));
       setHistoricoChecklists(list);
