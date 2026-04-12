@@ -49,7 +49,7 @@ const EditVehicleModal = ({ vehicle, onSave, onCancel }) => {
           <button onClick={onCancel} className="hover:bg-slate-700 p-1 rounded-full transition-colors"><X size={24} /></button>
         </div>
         <div className="p-6 space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold mb-1 text-slate-500 uppercase">Placa</label>
               <input type="text" className="w-full border-2 border-slate-100 p-3 rounded-xl uppercase font-bold" value={formData.placa} readOnly disabled />
@@ -59,7 +59,7 @@ const EditVehicleModal = ({ vehicle, onSave, onCancel }) => {
               <input type="text" className="w-full border-2 border-slate-100 p-3 rounded-xl" value={formData.modelo} onChange={e => setFormData({ ...formData, modelo: e.target.value })} />
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-bold mb-1 text-slate-500 uppercase">Ano</label>
               <input type="text" className="w-full border-2 border-slate-100 p-3 rounded-xl" value={formData.ano} onChange={e => setFormData({ ...formData, ano: e.target.value })} />
@@ -379,7 +379,7 @@ const HomeScreen = ({ onNavigate, userSession }) => {
         </div>
       </div>
       <div className="flex-1 p-6 space-y-6 overflow-y-auto">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-white p-5 rounded-3xl shadow-sm border border-slate-100"><p className="text-3xl font-extrabold text-emerald-600">{stats.disponivel}</p><p className="text-xs font-bold text-slate-500 uppercase">Disponíveis</p></div>
           <div className="bg-white p-5 rounded-3xl shadow-sm border border-slate-100"><p className="text-3xl font-extrabold text-amber-600">{stats.indisponivel}</p><p className="text-xs font-bold text-slate-500 uppercase">Em Uso</p></div>
         </div>
@@ -464,11 +464,11 @@ const FrotaScreen = ({ userRole }) => {
         {isAdmin && (
           <form onSubmit={handleAdd} className="bg-white p-5 rounded-3xl shadow-sm border border-slate-200 space-y-3">
             <h3 className="font-bold text-slate-700 flex items-center gap-2"><Plus size={18}/> Novo Veículo</h3>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input type="text" placeholder="Placa" value={formData.placa} onChange={e => setFormData({ ...formData, placa: e.target.value })} required className="w-full border p-3 rounded-xl uppercase font-bold text-sm" />
               <input type="text" placeholder="Modelo" value={formData.modelo} onChange={e => setFormData({ ...formData, modelo: e.target.value })} required className="w-full border p-3 rounded-xl text-sm" />
             </div>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <input type="text" placeholder="Ano" value={formData.ano} onChange={e => setFormData({ ...formData, ano: e.target.value })} required className="w-full border p-3 rounded-xl text-sm" />
               <input type="text" placeholder="Cor" value={formData.cor} onChange={e => setFormData({ ...formData, cor: e.target.value })} required className="w-full border p-3 rounded-xl text-sm" />
             </div>
@@ -653,7 +653,7 @@ const ChecklistScreen = ({ onNavigate, vehicle, userSession }) => {
         <div className="bg-white p-6 rounded-3xl shadow-sm border space-y-4">
           <select value={activeChecklist.driver} onChange={e => setActiveChecklist({ ...activeChecklist, driver: e.target.value })} className="w-full border-2 border-slate-100 py-3 px-4 rounded-xl outline-none focus:border-blue-500 bg-slate-50"><option value="">Condutor...</option>{colaboradores.map(c => <option key={c.id} value={c.nome}>{c.nome}</option>)}</select>
           <div className="grid grid-cols-5 gap-1 bg-slate-50 p-1 rounded-xl border border-slate-100">{['V', '1/4', '1/2', '3/4', 'C'].map(lvl => (<button key={lvl} onClick={() => setFuelLevel(lvl)} className={`py-2 text-[10px] font-bold rounded-lg ${fuelLevel === lvl ? 'bg-blue-600 text-white' : 'text-slate-400'}`}>{lvl}</button>))}</div>
-          <div className="grid grid-cols-2 gap-2"><input type="number" value={activeChecklist.km} onChange={e => setActiveChecklist({ ...activeChecklist, km: e.target.value })} placeholder="KM" className="border-2 border-slate-100 p-3 rounded-xl bg-slate-50 font-bold"/><label className={`flex items-center justify-center gap-2 border-2 rounded-xl cursor-pointer ${kmPhotoPreview ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : 'border-dashed border-slate-300 text-slate-400'}`}><Camera size={18}/> {kmPhotoPreview ? 'OK' : 'Foto KM'}<input type="file" className="hidden" onChange={e => { const f = e.target.files[0]; if (f) { setKmPhotoFile(f); setKmPhotoPreview(URL.createObjectURL(f)); } }} /></label></div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2"><input type="number" value={activeChecklist.km} onChange={e => setActiveChecklist({ ...activeChecklist, km: e.target.value })} placeholder="KM" className="border-2 border-slate-100 p-3 rounded-xl bg-slate-50 font-bold"/><label className={`flex items-center justify-center gap-2 border-2 rounded-xl cursor-pointer ${kmPhotoPreview ? 'border-emerald-500 bg-emerald-50 text-emerald-600' : 'border-dashed border-slate-300 text-slate-400'}`}><Camera size={18}/> {kmPhotoPreview ? 'OK' : 'Foto KM'}<input type="file" className="hidden" onChange={e => { const f = e.target.files[0]; if (f) { setKmPhotoFile(f); setKmPhotoPreview(URL.createObjectURL(f)); } }} /></label></div>
         </div>
         <div className="space-y-4">{Object.entries(items.reduce((acc, item) => { if (!acc[item.categoria]) acc[item.categoria] = []; acc[item.categoria].push(item); return acc; }, {})).map(([part, partItems]) => (<div key={part} className="bg-white rounded-3xl border overflow-hidden shadow-sm"><button onClick={() => setExpandedPart(expandedPart === part ? '' : part)} className="w-full p-5 flex justify-between items-center font-bold text-slate-800">{part} {expandedPart === part ? <ChevronUp size={20}/> : <ChevronDown size={20}/>}</button>{expandedPart === part && (<div className="border-t">{partItems.map(item => (<div key={item.id} className="p-4 border-b last:border-0"><p className="font-semibold mb-3 text-sm text-slate-700">{item.nome_item}</p><div className="flex gap-2"><button onClick={() => handleAnswer(item, 'OK')} className={`flex-1 py-2 text-xs font-bold rounded-lg border ${activeChecklist.answers[item.id]?.status === 'OK' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-400'}`}>OK</button><button onClick={() => handleAnswer(item, 'Não OK')} className={`flex-1 py-2 text-xs font-bold rounded-lg border ${activeChecklist.answers[item.id]?.status === 'Não OK' ? 'bg-red-600 text-white border-red-600' : 'bg-white text-slate-400'}`}>AVARIA</button><button onClick={() => handleAnswer(item, 'NA')} className={`flex-1 py-2 text-xs font-bold rounded-lg border ${activeChecklist.answers[item.id]?.status === 'NA' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-400'}`}>N/A</button></div></div>))}</div>)}</div>))}</div>
       </div>
@@ -669,7 +669,7 @@ const HistoryScreen = ({ onNavigate }) => {
   return (
     <div className="flex flex-col h-full bg-slate-50">
       <div className="bg-white px-6 pt-8 pb-4 border-b flex items-center gap-4"><button onClick={() => onNavigate('home')} className="p-2 bg-slate-100 rounded-full"><ChevronLeft /></button><h2 className="font-extrabold text-2xl">Histórico</h2></div>
-      <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4">{loading ? <Loader2 className="animate-spin mx-auto"/> : data.map(h => (<div key={h.id} className="bg-white p-5 rounded-2xl border shadow-sm"><div className="flex justify-between items-start mb-2"><span className={`text-[10px] font-bold uppercase px-2 py-1 rounded-md ${h.tipo_vistoria === 'retirada' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{h.tipo_vistoria}</span><span className="text-[10px] text-slate-400">{new Date(h.created_at).toLocaleDateString()}</span></div><h4 className="font-bold text-lg">{h.frota_pcb_veiculos?.placa}</h4><div className="grid grid-cols-2 gap-2 mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl"><p><strong>Condutor:</strong> {h.nome_condutor}</p><p><strong>KM:</strong> {h.quilometragem}</p></div></div>))}</div>
+      <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4">{loading ? <Loader2 className="animate-spin mx-auto"/> : data.map(h => (<div key={h.id} className="bg-white p-5 rounded-2xl border shadow-sm"><div className="flex justify-between items-start mb-2"><span className={`text-[10px] font-bold uppercase px-2 py-1 rounded-md ${h.tipo_vistoria === 'retirada' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>{h.tipo_vistoria}</span><span className="text-[10px] text-slate-400">{new Date(h.created_at).toLocaleDateString()}</span></div><h4 className="font-bold text-lg">{h.frota_pcb_veiculos?.placa}</h4><div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl"><p><strong>Condutor:</strong> {h.nome_condutor}</p><p><strong>KM:</strong> {h.quilometragem}</p></div></div>))}</div>
     </div>
   );
 };
@@ -735,8 +735,8 @@ export default function App() {
   if (!depsLoaded || checkingAuth) return <LoadingOverlay message="A carregar ambiente seguro..." />;
 
   return (
-    <div className="bg-slate-100 min-h-screen flex md:items-center justify-center p-0 md:p-6 font-sans">
-      <div className="bg-white w-full h-[100dvh] md:h-[85vh] max-w-md md:rounded-[2.5rem] md:shadow-2xl overflow-hidden flex flex-col relative border-0 md:border">
+    <div className="bg-slate-100 min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 lg:p-8 font-sans">
+      <div className="bg-white w-full h-[100dvh] sm:h-[90vh] md:h-[85vh] lg:h-[80vh] max-w-sm sm:max-w-md md:max-w-lg lg:max-w-2xl xl:max-w-4xl rounded-none sm:rounded-2xl md:rounded-[2.5rem] shadow-none sm:shadow-lg md:shadow-xl lg:shadow-2xl overflow-hidden flex flex-col relative border-0 md:border">
         {!session ? <LoginScreen /> : !isConfigured ? <SetupScreen onConfigured={() => setIsConfigured(true)} /> : (
           <>
             <div className="flex-1 overflow-hidden relative">
